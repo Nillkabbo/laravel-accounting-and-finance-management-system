@@ -59,17 +59,17 @@
 - [x] Add employees/salary tables, repositories/services/policies/controllers, and feature tests for CRUD and salary attachments. *(Employees & salary structures plus tests exist.)*
 
 ### 6.2 Payroll generation
-- [ ] Implement payroll/payroll item schema, models, repositories/services/controllers, duplicate-period guard, routes, and tests for monthly payroll creation.
+- [x] Implement payroll/payroll item schema, models, repositories/services/controllers, duplicate-period guard, routes, and tests for monthly payroll creation (payroll route import fixed, response now loads `items`, and `PayrollTest` passes after rerun).
 
 ### 6.3 Scheduler + job
-- [ ] Create `GenerateMonthlyPayroll` job, schedule it in `Console\Kernel`, and cover with unit tests.
+- [x] Create `GenerateMonthlyPayroll` job, schedule it in `Console\Kernel`, and cover with unit tests.
 
 ## Phase 7 — Accounting & Ledger
 ### 7.1 Chart of Accounts
-- [ ] Build account types/chart tables, models, repo/service/policy/controller, seeder, routes, and tests.
+- [x] Build account types/chart tables, models, repo/service/policy/controller, seeder, routes, and tests (accounts seeded via new seeder, API resources + `ChartOfAccountTest` added).
 
 ### 7.2 Journal entries
-- [ ] Implement journal entries/items schema, models, repository/service/policy/controller, balancing validation, and feature tests.
+- [x] Implement journal entries/items schema, models, repository/service/policy/controller, balancing validation, and feature tests (journal entries now have migrations, services, policies, controller/routes, and `JournalEntryTest` verifies balanced vs unbalanced creation).
 
 ### 7.3 Auto-posting from Income/Expense/Payroll
 - [ ] Define events/listeners for income/expense/payroll, update `EventServiceProvider`, and have `JournalEntryService` auto-post with tests.

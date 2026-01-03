@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\AccountType;
+use App\Models\ChartOfAccount;
 use App\Models\Department;
 use App\Models\Employee;
 use App\Models\Expense;
@@ -11,9 +13,14 @@ use App\Models\ExpenseCategory;
 use App\Models\Income;
 use App\Models\IncomeCategory;
 use App\Models\IncomeSource;
+use App\Models\JournalEntry;
+use App\Models\Payroll;
 use App\Models\SalaryStructure;
 use App\Models\User;
+use App\Policies\AccountTypePolicy;
+use App\Policies\ChartOfAccountPolicy;
 use App\Policies\DepartmentPolicy;
+use App\Policies\EmployeePolicy;
 use App\Policies\ExpenseApprovalPolicy;
 use App\Policies\ExpenseAttachmentPolicy;
 use App\Policies\ExpenseCategoryPolicy;
@@ -21,7 +28,8 @@ use App\Policies\ExpensePolicy;
 use App\Policies\IncomeCategoryPolicy;
 use App\Policies\IncomePolicy;
 use App\Policies\IncomeSourcePolicy;
-use App\Policies\EmployeePolicy;
+use App\Policies\JournalEntryPolicy;
+use App\Policies\PayrollPolicy;
 use App\Policies\SalaryStructurePolicy;
 use App\Policies\UserPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
@@ -40,10 +48,14 @@ class AuthServiceProvider extends ServiceProvider
         IncomeSource::class => IncomeSourcePolicy::class,
         ExpenseCategory::class => ExpenseCategoryPolicy::class,
         Expense::class => ExpensePolicy::class,
+        AccountType::class => AccountTypePolicy::class,
+        ChartOfAccount::class => ChartOfAccountPolicy::class,
+        JournalEntry::class => JournalEntryPolicy::class,
         ExpenseApproval::class => ExpenseApprovalPolicy::class,
         ExpenseAttachment::class => ExpenseAttachmentPolicy::class,
         Department::class => DepartmentPolicy::class,
         Employee::class => EmployeePolicy::class,
+        Payroll::class => PayrollPolicy::class,
         SalaryStructure::class => SalaryStructurePolicy::class,
     ];
 
