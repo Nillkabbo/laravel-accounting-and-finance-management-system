@@ -82,7 +82,7 @@
 - [x] Add budget/budget_item schemas, Budget/BudgetItem models, repository/service/policy, requests/controller/routes, and feature tests so budgets can be created/updated/deleted with nested items.
 
 ### 8.2 Comparison & alerts
-- [ ] Create budget_alert schema/model, comparison/alert services/controllers, alert job scheduled in `Kernel`, and tests for overspending alerts.
+- [x] Add `budget_alerts`, `BudgetAlert` model, comparison/alert services, comparison controller/routes, scheduled `CheckBudgetAlerts` job, and `BudgetComparisonTest` so overspending is detected and alerts exposed.
 
 ## Phase 9 — Reports & Export
 ### 9.1 Unified reporting endpoints
