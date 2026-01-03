@@ -16,6 +16,11 @@ class PayrollPolicy
         return $user->hasRole(['super-admin', 'admin']);
     }
 
+    public function viewAny(User $user): bool
+    {
+        return $user->hasRole(['super-admin', 'admin']);
+    }
+
     public function view(User $user, Payroll $payroll): bool
     {
         return $user->hasRole(['super-admin', 'admin']) || $payroll->employee_id === $user->employee->id;

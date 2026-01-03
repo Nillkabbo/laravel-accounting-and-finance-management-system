@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\IncomeCategoryController;
 use App\Http\Controllers\Api\IncomeController;
 use App\Http\Controllers\Api\IncomeReportController;
 use App\Http\Controllers\Api\IncomeSourceController;
+use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\SalaryStructureController;
 use App\Http\Controllers\Api\AccountTypeController;
 use App\Http\Controllers\Api\ChartOfAccountController;
@@ -49,6 +50,13 @@ Route::post('auth/login', [AuthController::class, 'login']);
         Route::get('budget-comparison/{budget}', [BudgetComparisonController::class, 'show']);
         Route::get('budget-alerts', [BudgetComparisonController::class, 'alerts']);
         Route::apiResource('account-types', AccountTypeController::class);
+        Route::prefix('reports')->group(function () {
+            Route::get('income', [ReportController::class, 'income']);
+            Route::get('expense', [ReportController::class, 'expense']);
+            Route::get('payroll', [ReportController::class, 'payroll']);
+            Route::get('budget', [ReportController::class, 'budget']);
+            Route::get('statements', [ReportController::class, 'statements']);
+        });
         Route::apiResource('chart-of-accounts', ChartOfAccountController::class);
         Route::apiResource('journal-entries', JournalEntryController::class)->only(['index', 'store', 'show']);
         Route::prefix('financial-statements')->group(function () {

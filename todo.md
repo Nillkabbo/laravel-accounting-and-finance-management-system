@@ -86,7 +86,7 @@
 
 ## Phase 9 — Reports & Export
 ### 9.1 Unified reporting endpoints
-- [ ] Build `ReportService`/controller with filtered income/expense/payroll/budget/financial statement endpoints and tests.
+- [x] Build `ReportService`/controller covering filtered income/expense/payroll/budget/financial statement endpoints and add `ReportTest`.
 
 ### 9.2 Export
 - [ ] Install Laravel Excel + PDF driver, add export service/controller/job, routes, and tests for downloadable reports.
