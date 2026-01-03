@@ -42,7 +42,7 @@
 - [x] Implement `incomes` table/model/repository/service/policy/controller with CRUD, filters, RBAC, and activity logging plus feature tests. *(Income flow implemented and `IncomeTest` covers filters/CRUD.)*
 
 ### 4.3 Revenue reports
-- [ ] Build reporting service/controller for monthly/yearly/category/source aggregates and test coverage.
+- [x] Build reporting service/controller for monthly/yearly/category/source aggregates and test coverage.
 
 ## Phase 5 — Expense Module
 ### 5.1 Expense setup tables
@@ -111,3 +111,19 @@
 
 ## Future-ready chores
 - [ ] Keep multi-company, multi-currency, and API versioning readiness in mind while building new modules.
+
+## UI Planning
+- [x] Draft a UI delivery plan (`ui-plan.md`) outlining screens, components, Livewire wiring, and next steps.
+- [x] Build dashboard skeleton powered entirely by Livewire components (`livewire.dashboard.page`, `Summary`, `RecentActivities`) and route to it from `/dashboard`.
+- [x] Build Livewire-based income registry page with filters and pagination (`livewire.income.list`, `/income` route).
+- [x] Implement Livewire income report screen with filters and aggregated sections (`livewire.reports.income-report`, `/reports/income` route).
+- [x] Create Livewire expense management page with filters/status badges and pagination (`livewire.expense.list`, `/expenses` route).
+- [x] Build Livewire payroll list page with period/employee filters and pagination (`livewire.payroll.list`, `/payrolls` route).
+- [x] Add Livewire chart-of-accounts viewer with search/pagination, and expose it via `/chart-of-accounts`.
+- [x] Implement journal entry component with balanced rows and ledger recent activity (`/chart-of-accounts/journal-entries`).
+- [x] Launch Livewire settings hub summarizing company/currency/tax/financial year/system data (`/settings` route).
+
+### UI Reporting & Export
+- [x] Add Livewire export controls and download links to the income and expense report pages using `GenerateExportJob`.
+- [x] Build a Livewire reporting hub that surfaces payroll, budget, and financial-statement summaries plus quick links for income/expense reports.
+- [x] Add a Livewire feature test that validates the income report honors its category/date filters.

@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Livewire\Livewire;
 use App\Models\User;
 use App\Models\Income;
 use App\Models\Expense;
@@ -11,6 +12,8 @@ use App\Observers\UserObserver;
 use App\Observers\IncomeObserver;
 use App\Observers\ExpenseObserver;
 use App\Observers\PayrollObserver;
+use App\Http\Livewire\Dashboard\Summary as DashboardSummary;
+use App\Http\Livewire\Dashboard\RecentActivities;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -31,6 +34,8 @@ class AppServiceProvider extends ServiceProvider
         Income::observe(IncomeObserver::class);
         Expense::observe(ExpenseObserver::class);
         Payroll::observe(PayrollObserver::class);
+        Livewire::component('dashboard.summary', DashboardSummary::class);
+        Livewire::component('dashboard.recent-activities', RecentActivities::class);
         //
     }
 }

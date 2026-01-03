@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Models\BudgetAlert;
 
 class Budget extends Model
 {
@@ -39,5 +40,10 @@ class Budget extends Model
     public function items(): HasMany
     {
         return $this->hasMany(BudgetItem::class);
+    }
+
+    public function alerts(): HasMany
+    {
+        return $this->hasMany(BudgetAlert::class);
     }
 }
