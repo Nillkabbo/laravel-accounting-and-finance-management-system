@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\BudgetController;
 use App\Http\Controllers\Api\DepartmentController;
 use App\Http\Controllers\Api\ExpenseAttachmentController;
 use App\Http\Controllers\Api\ExpenseCategoryController;
@@ -43,6 +44,7 @@ Route::post('auth/login', [AuthController::class, 'login']);
         Route::apiResource('incomes', IncomeController::class);
         Route::get('reports/incomes', [IncomeReportController::class, 'index']);
         Route::apiResource('expense-categories', ExpenseCategoryController::class);
+        Route::apiResource('budgets', BudgetController::class);
         Route::apiResource('account-types', AccountTypeController::class);
         Route::apiResource('chart-of-accounts', ChartOfAccountController::class);
         Route::apiResource('journal-entries', JournalEntryController::class)->only(['index', 'store', 'show']);

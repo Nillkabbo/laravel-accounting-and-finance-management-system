@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\AccountType;
+use App\Models\Budget;
 use App\Models\ChartOfAccount;
 use App\Models\Department;
 use App\Models\Employee;
@@ -18,6 +19,7 @@ use App\Models\Payroll;
 use App\Models\SalaryStructure;
 use App\Models\User;
 use App\Policies\AccountTypePolicy;
+use App\Policies\BudgetPolicy;
 use App\Policies\ChartOfAccountPolicy;
 use App\Policies\DepartmentPolicy;
 use App\Policies\EmployeePolicy;
@@ -49,6 +51,7 @@ class AuthServiceProvider extends ServiceProvider
         ExpenseCategory::class => ExpenseCategoryPolicy::class,
         Expense::class => ExpensePolicy::class,
         AccountType::class => AccountTypePolicy::class,
+        Budget::class => BudgetPolicy::class,
         ChartOfAccount::class => ChartOfAccountPolicy::class,
         JournalEntry::class => JournalEntryPolicy::class,
         ExpenseApproval::class => ExpenseApprovalPolicy::class,

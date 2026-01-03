@@ -79,7 +79,7 @@
 
 ## Phase 8 — Budget Planning
 ### 8.1 Budgets + items
-- [ ] Add budget/budget_item schemas, models, repo/service/policy/controller/routes, and feature tests for budget creation per period.
+- [x] Add budget/budget_item schemas, Budget/BudgetItem models, repository/service/policy, requests/controller/routes, and feature tests so budgets can be created/updated/deleted with nested items.
 
 ### 8.2 Comparison & alerts
 - [ ] Create budget_alert schema/model, comparison/alert services/controllers, alert job scheduled in `Kernel`, and tests for overspending alerts.
