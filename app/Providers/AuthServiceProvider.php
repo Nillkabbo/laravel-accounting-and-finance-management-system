@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\AccountType;
 use App\Models\AuditLog;
+use App\Models\Backup;
 use App\Models\Budget;
 use App\Models\ChartOfAccount;
 use App\Models\CompanyProfile;
@@ -28,6 +29,7 @@ use App\Models\TaxConfiguration;
 use App\Models\User;
 use App\Policies\AccountTypePolicy;
 use App\Policies\AuditPolicy;
+use App\Policies\BackupPolicy;
 use App\Policies\BudgetPolicy;
 use App\Policies\ChartOfAccountPolicy;
 use App\Policies\CompanyProfilePolicy;
@@ -82,6 +84,7 @@ class AuthServiceProvider extends ServiceProvider
         SystemSetting::class => SystemSettingPolicy::class,
         TaxConfiguration::class => TaxConfigurationPolicy::class,
         AuditLog::class => AuditPolicy::class,
+        Backup::class => BackupPolicy::class,
         LoginHistory::class => LoginHistoryPolicy::class,
         DataChangeLog::class => DataChangeLogPolicy::class,
     ];

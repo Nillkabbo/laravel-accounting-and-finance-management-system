@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\AuditController;
+use App\Http\Controllers\Api\BackupController;
 use App\Http\Controllers\Api\BudgetComparisonController;
 use App\Http\Controllers\Api\BudgetController;
 use App\Http\Controllers\Api\CompanyProfileController;
@@ -29,6 +30,7 @@ use App\Http\Controllers\Api\ChartOfAccountController;
 use App\Http\Controllers\Api\PayrollController;
 use App\Http\Controllers\Api\JournalEntryController;
 use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\Api\RestoreController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -78,6 +80,8 @@ Route::post('auth/login', [AuthController::class, 'login']);
             Route::get('statements', [ReportController::class, 'statements']);
         });
         Route::post('export', [ExportController::class, 'export']);
+        Route::apiResource('backups', BackupController::class)->only(['index', 'store']);
+        Route::post('restore', [RestoreController::class, 'restore']);
         Route::apiResource('chart-of-accounts', ChartOfAccountController::class);
         Route::apiResource('journal-entries', JournalEntryController::class)->only(['index', 'store', 'show']);
         Route::prefix('financial-statements')->group(function () {

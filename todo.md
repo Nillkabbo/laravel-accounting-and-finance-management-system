@@ -104,10 +104,10 @@
 
 ## Phase 12 — Backup & Restore
 ### 12.1 Backups
-- [ ] Create backups table/model/service/controller, artisan command/job, schedule it, expose API routes, and test backup creation/listing.
+- [x] Create backups table/model/service/controller, artisan command/job, schedule it, expose API routes, and test backup creation/listing.
 
 ### 12.2 Restore
-- [ ] Implement restore service/controller/command with maintenance mode, authorization, validation, and tests for safe restores.
+- [x] Implement restore service/controller/command with maintenance mode, authorization, validation, and tests for safe restores.
 
 ## Future-ready chores
 - [ ] Keep multi-company, multi-currency, and API versioning readiness in mind while building new modules.
