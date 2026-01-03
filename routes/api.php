@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\IncomeSourceController;
 use App\Http\Controllers\Api\SalaryStructureController;
 use App\Http\Controllers\Api\AccountTypeController;
 use App\Http\Controllers\Api\ChartOfAccountController;
+use App\Http\Controllers\Api\FinancialStatementController;
 use App\Http\Controllers\Api\PayrollController;
 use App\Http\Controllers\Api\JournalEntryController;
 use App\Http\Controllers\Api\UserController;
@@ -45,6 +46,10 @@ Route::post('auth/login', [AuthController::class, 'login']);
         Route::apiResource('account-types', AccountTypeController::class);
         Route::apiResource('chart-of-accounts', ChartOfAccountController::class);
         Route::apiResource('journal-entries', JournalEntryController::class)->only(['index', 'store', 'show']);
+        Route::prefix('financial-statements')->group(function () {
+            Route::get('profit-loss', [FinancialStatementController::class, 'profitLoss']);
+            Route::get('balance-sheet', [FinancialStatementController::class, 'balanceSheet']);
+        });
         Route::apiResource('departments', DepartmentController::class);
         Route::apiResource('expenses', ExpenseController::class);
         Route::post('expenses/{expense}/attachments', [ExpenseAttachmentController::class, 'store']);

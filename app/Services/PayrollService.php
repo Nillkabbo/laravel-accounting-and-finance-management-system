@@ -2,11 +2,13 @@
 
 namespace App\Services;
 
+use App\Events\PayrollPaid;
 use App\Models\Employee;
 use App\Models\Payroll;
 use App\Models\PayrollItem;
 use App\Repositories\PayrollRepository;
 use App\Repositories\PayrollItemRepository;
+use Illuminate\Support\Facades\Auth;
 
 class PayrollService
 {
@@ -17,7 +19,7 @@ class PayrollService
     ) {
     }
 
-    public function generate(Employee $employee, int $month, int $year): Payroll
+    public function generate(Employee $employee, int $month, int $year, ?int $initiatedBy = null): Payroll
     {
         if ($this->payrollRepository->existsForPeriod($employee->id, $month, $year)) {
             throw new \RuntimeException('Payroll already generated for this period.');
@@ -42,6 +44,8 @@ class PayrollService
                 'amount' => $item['amount'],
             ]);
         }
+
+        event(new PayrollPaid($payroll, $initiatedBy ?? Auth::id()));
 
         return $payroll;
     }

@@ -71,11 +71,11 @@
 ### 7.2 Journal entries
 - [x] Implement journal entries/items schema, models, repository/service/policy/controller, balancing validation, and feature tests (journal entries now have migrations, services, policies, controller/routes, and `JournalEntryTest` verifies balanced vs unbalanced creation).
 
-### 7.3 Auto-posting from Income/Expense/Payroll
-- [ ] Define events/listeners for income/expense/payroll, update `EventServiceProvider`, and have `JournalEntryService` auto-post with tests.
+-### 7.3 Auto-posting from Income/Expense/Payroll
+- [x] Define events/listeners for income/expense/payroll, update `EventServiceProvider`, extend `JournalEntryService` to post auto entries (fallback seeding), wire events from services, and cover the flow with `AutoPostingTest`.
 
-### 7.4 Financial statements
-- [ ] Add general ledger table/model, statement service/controller, endpoints for P&L/balance sheet, and ensure ledger updates on journal entries with tests.
+-### 7.4 Financial statements
+- [x] Add general ledger table/model, statement service/controller, endpoints for P&L/balance sheet, and ensure ledger updates on journal entries with tests (ledger table/service now records entries, statements controller exposes profit-loss/balance-sheet, and `FinancialStatementTest` verifies totals).
 
 ## Phase 8 — Budget Planning
 ### 8.1 Budgets + items

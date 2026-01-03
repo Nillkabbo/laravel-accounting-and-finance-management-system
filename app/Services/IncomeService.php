@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Events\IncomeCreated;
 use App\Models\Income;
 use App\Repositories\IncomeRepository;
 use Illuminate\Support\Facades\Auth;
@@ -16,8 +17,11 @@ class IncomeService extends BaseService
     public function createWithUser(array $attributes): Income
     {
         $attributes['user_id'] = Auth::id();
+        $income = $this->repository->create($attributes);
 
-        return $this->repository->create($attributes);
+        event(new IncomeCreated($income));
+
+        return $income;
     }
 
     public function updateIncome(Income $income, array $attributes): Income
