@@ -14,23 +14,35 @@
                     <x-nav-link href="{{ route('income.index') }}" :active="request()->routeIs('income.index')">
                         {{ __('Income') }}
                     </x-nav-link>
-                    <x-nav-link href="{{ route('expenses.index') }}" :active="request()->routeIs('expenses.index')">
+                    <x-nav-link href="{{ route('ui.expenses.index') }}" :active="request()->routeIs('ui.expenses.*')">
                         {{ __('Expenses') }}
                     </x-nav-link>
                     <x-nav-link href="{{ route('payrolls.index') }}" :active="request()->routeIs('payrolls.index')">
                         {{ __('Payrolls') }}
                     </x-nav-link>
+                    <x-nav-link href="{{ route('ui.budgets.index') }}" :active="request()->routeIs('ui.budgets.*')">
+                        {{ __('Budgets') }}
+                    </x-nav-link>
                     <x-nav-link href="{{ route('reports.index') }}" :active="request()->routeIs('reports.*')">
                         {{ __('Reports') }}
                     </x-nav-link>
-                    <x-nav-link href="{{ route('chart-of-accounts.index') }}" :active="request()->routeIs('chart-of-accounts.index')">
+                    <x-nav-link href="{{ route('ui.accounting.index') }}" :active="request()->routeIs('ui.accounting.*')">
                         {{ __('Accounting') }}
                     </x-nav-link>
-                    <x-nav-link href="{{ route('chart-of-accounts.journals') }}" :active="request()->routeIs('chart-of-accounts.journals')">
+                    <x-nav-link href="{{ route('ui.accounting.journals') }}" :active="request()->routeIs('ui.accounting.journals')">
                         {{ __('Journal Entries') }}
+                    </x-nav-link>
+                    <x-nav-link href="{{ route('ledger.activity') }}" :active="request()->routeIs('ledger.activity')">
+                        {{ __('Ledger Activity') }}
                     </x-nav-link>
                     <x-nav-link href="{{ route('settings.hub') }}" :active="request()->routeIs('settings.hub')">
                         {{ __('Settings') }}
+                    </x-nav-link>
+                    <x-nav-link href="{{ route('settings.audit.logs') }}" :active="request()->routeIs('settings.audit.*')">
+                        {{ __('Audit Logs') }}
+                    </x-nav-link>
+                    <x-nav-link href="{{ route('settings.backups') }}" :active="request()->routeIs('settings.backups')">
+                        {{ __('Backups') }}
                     </x-nav-link>
                 </div>
             </div>
@@ -134,23 +146,35 @@
             <x-responsive-nav-link href="{{ route('income.index') }}" :active="request()->routeIs('income.index')">
                 {{ __('Income') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link href="{{ route('expenses.index') }}" :active="request()->routeIs('expenses.index')">
+            <x-responsive-nav-link href="{{ route('ui.expenses.index') }}" :active="request()->routeIs('ui.expenses.*')">
                 {{ __('Expenses') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link href="{{ route('payrolls.index') }}" :active="request()->routeIs('payrolls.index')">
                 {{ __('Payrolls') }}
             </x-responsive-nav-link>
+            <x-responsive-nav-link href="{{ route('ui.budgets.index') }}" :active="request()->routeIs('ui.budgets.*')">
+                {{ __('Budgets') }}
+            </x-responsive-nav-link>
             <x-responsive-nav-link href="{{ route('reports.index') }}" :active="request()->routeIs('reports.*')">
                 {{ __('Reports') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link href="{{ route('chart-of-accounts.index') }}" :active="request()->routeIs('chart-of-accounts.index')">
+            <x-responsive-nav-link href="{{ route('ui.accounting.index') }}" :active="request()->routeIs('ui.accounting.*')">
                 {{ __('Accounting') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link href="{{ route('chart-of-accounts.journals') }}" :active="request()->routeIs('chart-of-accounts.journals')">
+            <x-responsive-nav-link href="{{ route('ui.accounting.journals') }}" :active="request()->routeIs('ui.accounting.journals')">
                 {{ __('Journal Entries') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link href="{{ route('ledger.activity') }}" :active="request()->routeIs('ledger.activity')">
+                {{ __('Ledger Activity') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link href="{{ route('settings.hub') }}" :active="request()->routeIs('settings.hub')">
                 {{ __('Settings') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link href="{{ route('settings.audit.logs') }}" :active="request()->routeIs('settings.audit.*')">
+                {{ __('Audit Logs') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link href="{{ route('settings.backups') }}" :active="request()->routeIs('settings.backups')">
+                {{ __('Backups') }}
             </x-responsive-nav-link>
         </div>
         <div class="pt-4 pb-1 border-t border-gray-200">

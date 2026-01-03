@@ -122,6 +122,9 @@
 - [x] Add Livewire chart-of-accounts viewer with search/pagination, and expose it via `/chart-of-accounts`.
 - [x] Implement journal entry component with balanced rows and ledger recent activity (`/chart-of-accounts/journal-entries`).
 - [x] Launch Livewire settings hub summarizing company/currency/tax/financial year/system data (`/settings` route).
+- [x] Build Livewire budget/alert dashboard that filters budgets, shows comparisons, and surfaces alerts (`/budgets` route).
+- [x] Surface audit log and backup modules under settings with tables, filters, manual backup controls, and restore actions.
+- [x] Deliver a ledger activity Livewire screen with filters, pagination, and ledger metadata (`/ledger-activity` route).
 
 ### UI Reporting & Export
 - [x] Add Livewire export controls and download links to the income and expense report pages using `GenerateExportJob`.

@@ -115,7 +115,7 @@
                                 <div class="flex justify-between">
                                     <p class="font-semibold text-gray-800">{{ $budget['name'] ?? 'Unnamed' }}</p>
                                     <span class="text-xs {{ $variance > 0 ? 'text-red-600' : 'text-green-600' }}">
-                                        {{ $variance > 0 ? 'Over' : 'Under' }} ${{ abs(number_format($variance, 2)) }}
+                                        {{ $variance > 0 ? 'Over' : 'Under' }} ${{ number_format(abs((float) $variance), 2) }}
                                     </span>
                                 </div>
                                 <p class="text-xs text-gray-500">

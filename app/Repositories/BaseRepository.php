@@ -58,4 +58,9 @@ abstract class BaseRepository
     {
         return $this->model->newQuery();
     }
+
+    public function getModel(): Model
+    {
+        return $this->model;
+    }
 }

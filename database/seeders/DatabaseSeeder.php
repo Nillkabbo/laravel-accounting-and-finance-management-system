@@ -20,12 +20,19 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             PermissionSeeder::class,
             ChartOfAccountSeeder::class,
+            LedgerSeeder::class,
+            FinanceSeeder::class,
+            AuditSeeder::class,
+            BackupSeeder::class,
+            SettingsSeeder::class,
         ]);
 
-        $user = User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        $user = User::firstOr(function () {
+            return User::factory()->create([
+                'name' => 'Test User',
+                'email' => 'test@example.com',
+            ]);
+        });
 
         $superAdmin = Role::where('slug', 'super-admin')->first();
 

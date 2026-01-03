@@ -16,9 +16,13 @@ Route::get('/', function () {
         Route::get('/income', \App\Http\Livewire\Income\IncomeList::class)->name('income.index');
         Route::get('/reports/income', \App\Http\Livewire\Reports\IncomeReport::class)->name('reports.income');
         Route::get('/reports/expense', \App\Http\Livewire\Reports\ExpenseReport::class)->name('reports.expense');
-        Route::get('/expenses', \App\Http\Livewire\Expense\ExpenseList::class)->name('expenses.index');
+        Route::get('/expenses', \App\Http\Livewire\Expense\ExpenseList::class)->name('ui.expenses.index');
         Route::get('/payrolls', \App\Http\Livewire\Payroll\PayrollList::class)->name('payrolls.index');
-        Route::get('/chart-of-accounts', \App\Http\Livewire\Accounting\ChartOfAccountList::class)->name('chart-of-accounts.index');
-        Route::get('/chart-of-accounts/journal-entries', \App\Http\Livewire\Accounting\JournalEntries::class)->name('chart-of-accounts.journals');
+        Route::get('/budgets', \App\Http\Livewire\Budget\BudgetList::class)->name('ui.budgets.index');
+        Route::get('/chart-of-accounts', \App\Http\Livewire\Accounting\ChartOfAccountList::class)->name('ui.accounting.index');
+        Route::get('/chart-of-accounts/journal-entries', \App\Http\Livewire\Accounting\JournalEntries::class)->name('ui.accounting.journals');
         Route::get('/settings', \App\Http\Livewire\Settings\SettingsHub::class)->name('settings.hub');
+        Route::get('/settings/audit-logs', \App\Http\Livewire\Settings\AuditLogList::class)->name('settings.audit.logs');
+        Route::get('/settings/backups', \App\Http\Livewire\Settings\BackupHub::class)->name('settings.backups');
+        Route::get('/ledger-activity', \App\Http\Livewire\Accounting\LedgerActivity::class)->name('ledger.activity');
     });

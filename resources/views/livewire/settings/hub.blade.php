@@ -2,6 +2,14 @@
     <div class="bg-white shadow-sm rounded-lg border border-gray-100 p-4">
         <h3 class="text-lg font-semibold text-gray-900">System settings hub</h3>
         <p class="text-sm text-gray-500">Central view for company, currency, tax, financial year, and system configuration.</p>
+        <div class="mt-4 flex flex-wrap gap-2">
+            <a href="{{ route('settings.audit.logs') }}" class="px-3 py-2 rounded-md text-sm font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100">
+                Audit logs
+            </a>
+            <a href="{{ route('settings.backups') }}" class="px-3 py-2 rounded-md text-sm font-medium text-red-700 bg-red-50 border border-red-200 hover:bg-red-100">
+                Backups
+            </a>
+        </div>
     </div>
 
     <div class="space-y-4">
