@@ -100,7 +100,7 @@
 - [x] Create audit/login/data change tables, models, service/controller/routes, and feature tests for audit history.
 
 ### 11.2 Middleware + observers
-- [ ] Add audit/security middleware, register them, create observers for key models, log login/logout, and test audit middleware behavior.
+- [x] Add audit/security middleware, register them, create observers for key models, log login/logout, and test audit middleware behavior.
 
 ## Phase 12 — Backup & Restore
 ### 12.1 Backups

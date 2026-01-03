@@ -10,7 +10,8 @@ return new class extends Migration
     {
         Schema::create('data_change_logs', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->unsignedBigInteger('user_id')->nullable();
+            $table->index('user_id');
             $table->string('model_type');
             $table->unsignedBigInteger('model_id');
             $table->string('field_name');
