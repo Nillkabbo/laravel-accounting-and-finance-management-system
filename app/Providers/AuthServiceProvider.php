@@ -3,10 +3,12 @@
 namespace App\Providers;
 
 use App\Models\AccountType;
+use App\Models\AuditLog;
 use App\Models\Budget;
 use App\Models\ChartOfAccount;
 use App\Models\CompanyProfile;
 use App\Models\Currency;
+use App\Models\DataChangeLog;
 use App\Models\Department;
 use App\Models\Employee;
 use App\Models\Expense;
@@ -18,16 +20,19 @@ use App\Models\Income;
 use App\Models\IncomeCategory;
 use App\Models\IncomeSource;
 use App\Models\JournalEntry;
+use App\Models\LoginHistory;
 use App\Models\Payroll;
 use App\Models\SalaryStructure;
 use App\Models\SystemSetting;
 use App\Models\TaxConfiguration;
 use App\Models\User;
 use App\Policies\AccountTypePolicy;
+use App\Policies\AuditPolicy;
 use App\Policies\BudgetPolicy;
 use App\Policies\ChartOfAccountPolicy;
 use App\Policies\CompanyProfilePolicy;
 use App\Policies\CurrencyPolicy;
+use App\Policies\DataChangeLogPolicy;
 use App\Policies\DepartmentPolicy;
 use App\Policies\EmployeePolicy;
 use App\Policies\ExpenseApprovalPolicy;
@@ -39,6 +44,7 @@ use App\Policies\IncomeCategoryPolicy;
 use App\Policies\IncomePolicy;
 use App\Policies\IncomeSourcePolicy;
 use App\Policies\JournalEntryPolicy;
+use App\Policies\LoginHistoryPolicy;
 use App\Policies\PayrollPolicy;
 use App\Policies\SalaryStructurePolicy;
 use App\Policies\SystemSettingPolicy;
@@ -75,6 +81,9 @@ class AuthServiceProvider extends ServiceProvider
         SalaryStructure::class => SalaryStructurePolicy::class,
         SystemSetting::class => SystemSettingPolicy::class,
         TaxConfiguration::class => TaxConfigurationPolicy::class,
+        AuditLog::class => AuditPolicy::class,
+        LoginHistory::class => LoginHistoryPolicy::class,
+        DataChangeLog::class => DataChangeLogPolicy::class,
     ];
 
     /**

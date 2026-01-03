@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\AuditController;
 use App\Http\Controllers\Api\BudgetComparisonController;
 use App\Http\Controllers\Api\BudgetController;
 use App\Http\Controllers\Api\CompanyProfileController;
@@ -62,6 +63,11 @@ Route::post('auth/login', [AuthController::class, 'login']);
             Route::apiResource('financial-years', FinancialYearController::class);
             Route::patch('financial-years/{financial_year}/activate', [FinancialYearController::class, 'activate']);
             Route::apiResource('system-settings', SystemSettingController::class);
+        });
+        Route::prefix('audit')->group(function () {
+            Route::get('logs', [AuditController::class, 'logs']);
+            Route::get('login-history', [AuditController::class, 'loginHistory']);
+            Route::get('data-changes', [AuditController::class, 'dataChanges']);
         });
         Route::apiResource('account-types', AccountTypeController::class);
         Route::prefix('reports')->group(function () {

@@ -97,7 +97,7 @@
 
 ## Phase 11 — Audit & Security
 ### 11.1 Audit tables
-- [ ] Create audit/login/data change tables, models, service/controller/routes, and feature tests for audit history.
+- [x] Create audit/login/data change tables, models, service/controller/routes, and feature tests for audit history.
 
 ### 11.2 Middleware + observers
 - [ ] Add audit/security middleware, register them, create observers for key models, log login/logout, and test audit middleware behavior.
