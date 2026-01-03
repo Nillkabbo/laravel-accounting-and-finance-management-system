@@ -1,8 +1,49 @@
 <?php
 
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\DepartmentController;
+use App\Http\Controllers\Api\ExpenseAttachmentController;
+use App\Http\Controllers\Api\ExpenseCategoryController;
+use App\Http\Controllers\Api\ExpenseController;
+use App\Http\Controllers\Api\ExpenseApprovalController;
+use App\Http\Controllers\Api\EmployeeController;
+use App\Http\Controllers\Api\SalaryStructureController;
+use App\Http\Controllers\Api\IncomeCategoryController;
+use App\Http\Controllers\Api\IncomeController;
+use App\Http\Controllers\Api\IncomeSourceController;
+use App\Http\Controllers\Api\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
+
+Route::post('auth/register', [AuthController::class, 'register']);
+Route::post('auth/login', [AuthController::class, 'login']);
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::apiResource('users', UserController::class);
+        Route::post('auth/logout', [AuthController::class, 'logout']);
+        Route::prefix('dashboard')->group(function () {
+            Route::get('summary', [DashboardController::class, 'summary']);
+            Route::get('cash-flow', [DashboardController::class, 'cashFlow']);
+            Route::get('expense-vs-budget', [DashboardController::class, 'expenseVsBudget']);
+            Route::get('recent-activities', [DashboardController::class, 'recentActivities']);
+        });
+        Route::apiResource('income-categories', IncomeCategoryController::class);
+        Route::apiResource('income-sources', IncomeSourceController::class);
+        Route::apiResource('incomes', IncomeController::class);
+        Route::apiResource('expense-categories', ExpenseCategoryController::class);
+        Route::apiResource('departments', DepartmentController::class);
+        Route::apiResource('expenses', ExpenseController::class);
+        Route::post('expenses/{expense}/attachments', [ExpenseAttachmentController::class, 'store']);
+        Route::get('expenses/attachments/{expense_attachment}', [ExpenseAttachmentController::class, 'show']);
+        Route::post('expenses/{expense}/approvals', [ExpenseApprovalController::class, 'submit']);
+        Route::patch('expense-approvals/{expense_approval}/approve', [ExpenseApprovalController::class, 'approve']);
+        Route::patch('expense-approvals/{expense_approval}/reject', [ExpenseApprovalController::class, 'reject']);
+        Route::apiResource('employees', EmployeeController::class);
+        Route::post('employees/{employee}/salary-structures', [SalaryStructureController::class, 'store']);
+        Route::apiResource('salary-structures', SalaryStructureController::class)->only(['index', 'show']);
+    });

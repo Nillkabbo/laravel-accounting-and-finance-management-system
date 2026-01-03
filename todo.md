@@ -16,47 +16,47 @@
 
 ## Phase 2 — Auth & User Management
 ### 2.1 Roles + Permissions
-- [ ] Build RBAC schema (roles, permissions, role_user, permission_role), models, relationships, and seeders for baseline roles/permissions.
-- [ ] Extend `User` model to link roles/permissions and confirm assignment works.
+- [x] Build RBAC schema (roles, permissions, role_user, permission_role), models, relationships, and seeders for baseline roles/permissions. *(Migrations, Role/Permission models, and seeders applied)*
+- [x] Extend `User` model to link roles/permissions and confirm assignment works. *(Helper relations + methods in place; DatabaseSeeder assigns Super Admin)*
 
 ### 2.2 User management
-- [ ] Add `status` enum on `users`, and implement repository/service/policy layer for user CRUD with Store/Update requests.
-- [ ] Implement `UserController` endpoints with RBAC, block inactive logins, and cover with feature tests.
+- [x] Add `status` enum on `users`, and implement repository/service/policy layer for user CRUD with Store/Update requests. *(Migration, UserPolicy, Api requests, repository/service/controller all wired with statuses)*
+- [x] Implement `UserController` endpoints with RBAC, block inactive logins, and cover with feature tests. *(Fortify authentication handles inactive users and `UserManagementTest` covers admin CRUD + forbidden case)*
 
 ### 2.3 Auth endpoints
-- [ ] Create `AuthService`, register/login requests/controllers, and support logout plus Jetstream password/email flows.
-- [ ] Wire routes under `/api/auth/*` and ensure Sanctum tokens issued only for active users; cover with feature tests.
+- [x] Create `AuthService`, register/login requests/controllers, and support logout plus Jetstream password/email flows. *(Service + requests/controllers added with Sanctum tokens and Fortify guard)*
+- [x] Wire routes under `/api/auth/*` and ensure Sanctum tokens issued only for active users; cover with feature tests. *(Routes added and `AuthTest` exercises register/login/logout plus inactive guard)*
 
 ## Phase 3 — Dashboard & Analytics
 ### 3.1 Activity logs
-- [ ] Add `activity_logs` table, model, service/helper, and log create/update/delete actions in key controllers.
+- [x] Add `activity_logs` table, model, service/helper, and log create/update/delete actions in key controllers. *(Migration/model/service/helper added; `UserController`/`AuthController` call `logActivity`.)*
 
 ### 3.2 Dashboard endpoints
-- [ ] Build `DashboardService`/controller to expose summary, cash flow, expense vs. budget placeholder, and recent activities with tests.
+- [x] Build `DashboardService`/controller to expose summary, cash flow, expense vs. budget placeholder, and recent activities with tests. *(Service/controller/routes implemented; `DashboardTest` verifies endpoints.)*
 
 ## Phase 4 — Income Module
 ### 4.1 Categories + sources
-- [ ] Create migrations, models, repositories, services, policies, requests, controllers, and routes for income categories/sources; add feature tests.
+- [x] Create migrations, models, repositories, services, policies, requests, controllers, and routes for income categories/sources; add feature tests. *(Income categories/sources plus tests for CRUD access are in place.)*
 
 ### 4.2 Income entries
-- [ ] Implement `incomes` table/model/repository/service/policy/controller with CRUD, filters, RBAC, and activity logging plus feature tests.
+- [x] Implement `incomes` table/model/repository/service/policy/controller with CRUD, filters, RBAC, and activity logging plus feature tests. *(Income flow implemented and `IncomeTest` covers filters/CRUD.)*
 
 ### 4.3 Revenue reports
 - [ ] Build reporting service/controller for monthly/yearly/category/source aggregates and test coverage.
 
 ## Phase 5 — Expense Module
 ### 5.1 Expense setup tables
-- [ ] Scaffold expense categories, departments, expenses, and attachments tables plus models/controllers/services/policies and feature tests.
+- [x] Scaffold expense categories, departments, expenses, and attachments tables plus models/controllers/services/policies and feature tests. *(Created migrations/models/repositories/services/policies/requests/controllers and `ExpenseModuleTest` covers the flow.)*
 
 ### 5.2 Expense CRUD + attachments
-- [ ] Create expense repository/service/policy/controller with file upload handling, attachments table, secure access, and logging; add tests.
+- [x] Create expense repository/service/policy/controller with file upload handling, attachments table, secure access, and logging; add tests. *(ExpenseController, attachment endpoints, FileStorageService, policy, and tests are implemented.)*
 
 ### 5.3 Approval workflow
-- [ ] Add approvals schema/model/service/policies/controller/routes/tests to manage pending/approved/rejected states and audit entries.
+- [x] Add approvals schema/model/service/policies/controller/routes/tests to manage pending/approved/rejected states and audit entries. *(Expense approvals table/model/service/controller plus `ExpenseApprovalTest` verify submit/approve/reject.)*
 
 ## Phase 6 — Employee & Payroll
 ### 6.1 Employees + salary structures
-- [ ] Add employees/salary tables, repositories/services/policies/controllers, and feature tests for CRUD and salary attachments.
+- [x] Add employees/salary tables, repositories/services/policies/controllers, and feature tests for CRUD and salary attachments. *(Employees & salary structures plus tests exist.)*
 
 ### 6.2 Payroll generation
 - [ ] Implement payroll/payroll item schema, models, repositories/services/controllers, duplicate-period guard, routes, and tests for monthly payroll creation.

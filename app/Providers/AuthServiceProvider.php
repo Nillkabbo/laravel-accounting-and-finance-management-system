@@ -1,0 +1,57 @@
+<?php
+
+namespace App\Providers;
+
+use App\Models\Department;
+use App\Models\Employee;
+use App\Models\Expense;
+use App\Models\ExpenseApproval;
+use App\Models\ExpenseAttachment;
+use App\Models\ExpenseCategory;
+use App\Models\Income;
+use App\Models\IncomeCategory;
+use App\Models\IncomeSource;
+use App\Models\SalaryStructure;
+use App\Models\User;
+use App\Policies\DepartmentPolicy;
+use App\Policies\ExpenseApprovalPolicy;
+use App\Policies\ExpenseAttachmentPolicy;
+use App\Policies\ExpenseCategoryPolicy;
+use App\Policies\ExpensePolicy;
+use App\Policies\IncomeCategoryPolicy;
+use App\Policies\IncomePolicy;
+use App\Policies\IncomeSourcePolicy;
+use App\Policies\EmployeePolicy;
+use App\Policies\SalaryStructurePolicy;
+use App\Policies\UserPolicy;
+use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
+
+class AuthServiceProvider extends ServiceProvider
+{
+    /**
+     * The policy mappings for the application.
+     *
+     * @var array<class-string, class-string>
+     */
+    protected $policies = [
+        User::class => UserPolicy::class,
+        IncomeCategory::class => IncomeCategoryPolicy::class,
+        Income::class => IncomePolicy::class,
+        IncomeSource::class => IncomeSourcePolicy::class,
+        ExpenseCategory::class => ExpenseCategoryPolicy::class,
+        Expense::class => ExpensePolicy::class,
+        ExpenseApproval::class => ExpenseApprovalPolicy::class,
+        ExpenseAttachment::class => ExpenseAttachmentPolicy::class,
+        Department::class => DepartmentPolicy::class,
+        Employee::class => EmployeePolicy::class,
+        SalaryStructure::class => SalaryStructurePolicy::class,
+    ];
+
+    /**
+     * Register any authentication / authorization services.
+     */
+    public function boot(): void
+    {
+        $this->registerPolicies();
+    }
+}
