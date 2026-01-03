@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\ExpenseCategoryController;
 use App\Http\Controllers\Api\ExpenseController;
 use App\Http\Controllers\Api\ExpenseApprovalController;
 use App\Http\Controllers\Api\EmployeeController;
+use App\Http\Controllers\Api\ExportController;
 use App\Http\Controllers\Api\IncomeCategoryController;
 use App\Http\Controllers\Api\IncomeController;
 use App\Http\Controllers\Api\IncomeReportController;
@@ -57,6 +58,7 @@ Route::post('auth/login', [AuthController::class, 'login']);
             Route::get('budget', [ReportController::class, 'budget']);
             Route::get('statements', [ReportController::class, 'statements']);
         });
+        Route::post('export', [ExportController::class, 'export']);
         Route::apiResource('chart-of-accounts', ChartOfAccountController::class);
         Route::apiResource('journal-entries', JournalEntryController::class)->only(['index', 'store', 'show']);
         Route::prefix('financial-statements')->group(function () {

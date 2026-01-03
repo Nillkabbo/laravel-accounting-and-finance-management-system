@@ -89,7 +89,7 @@
 - [x] Build `ReportService`/controller covering filtered income/expense/payroll/budget/financial statement endpoints and add `ReportTest`.
 
 ### 9.2 Export
-- [ ] Install Laravel Excel + PDF driver, add export service/controller/job, routes, and tests for downloadable reports.
+- [x] Install Laravel Excel + DomPDF, add `ExportService`, `ExportController`, `GenerateExportJob`, `/api/export` route, and `ExportTest` so reports can be exported to Excel/PDF.
 
 ## Phase 10 — Settings
 ### 10.1 Core settings
