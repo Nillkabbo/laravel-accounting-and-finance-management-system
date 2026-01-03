@@ -93,7 +93,7 @@
 
 ## Phase 10 — Settings
 ### 10.1 Core settings
-- [ ] Add migrations/models/repositories/controllers for company profiles, currencies, tax configs, financial years, system settings, and secure settings routes with tests.
+- [x] Add migrations/models/repositories/controllers for company profiles, currencies, tax configs, financial years, system settings, and secure settings routes with tests.
 
 ## Phase 11 — Audit & Security
 ### 11.1 Audit tables
