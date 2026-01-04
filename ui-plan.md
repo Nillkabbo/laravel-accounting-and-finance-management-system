@@ -47,7 +47,9 @@
 - **Testing** plan: use Laravel Dusk or Livewire test utilities to verify key interactions (filters, submissions, modals), complementing existing backend tests.
 
 ## Next Steps
-1. Review and approve this UI plan with stakeholders.
-2. Define data contracts for Livewire props & actions (e.g., `IncomeList` expects `search`, `from`, `to`, `category_id`).
-3. Sketch layout before implementation (wireframes or Tailwind components).
-4. Introduce the first Livewire component (e.g., Dashboard summary) as a pilot to confirm API bindings.
+1. [x] Review and approve this UI plan with stakeholders.
+2. [x] Define data contracts for Livewire props & actions.
+3. [x] Sketch layout before implementation.
+4. [x] Introduce the first Livewire component (Dashboard).
+5. [ ] **Focus**: Implement remaining Settings Hub modules (Company, Tax, Currency).
+6. [ ] **Focus**: Enhance Dashboard widgets with real charts.
