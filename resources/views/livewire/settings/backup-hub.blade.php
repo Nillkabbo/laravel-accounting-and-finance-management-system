@@ -1,19 +1,10 @@
 <div class="space-y-6">
-    <div class="bg-white shadow-sm rounded-lg border border-gray-100 p-4">
-        <div class="flex items-center justify-between">
-            <div>
-                <h3 class="text-lg font-semibold text-gray-900">Backups & restores</h3>
-                <p class="text-sm text-gray-500">Manual backups and restores run through the queue with maintenance mode on.</p>
-            </div>
-            <button
-                wire:click="createBackup"
-                wire:loading.attr="disabled"
-                class="px-4 py-2 rounded-md text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300"
-            >
-                {{ $creating ? 'Creating…' : 'Create backup' }}
-            </button>
-        </div>
-        <div class="mt-3 text-sm">
+    <x-panel-section
+        title="Backups & restores"
+        description="Manual backups and restores run through the queue with maintenance mode enabled."
+        actions="<button wire:click='createBackup' wire:loading.attr='disabled' class='px-3 py-1 rounded-md text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300'>{{ $creating ? 'Creating…' : 'Create backup' }}</button>"
+    >
+        <div class="text-sm">
             <p class="text-yellow-600 font-semibold">Warning:</p>
             <p class="text-gray-500">Restores briefly enable maintenance mode (`artisan down`) while the dump is reapplied.</p>
         </div>
@@ -27,13 +18,12 @@
                 The backups table is not available yet. Run the relevant migrations before creating backups or restores.
             </div>
         @endunless
-    </div>
+    </x-panel-section>
 
-    <div class="bg-white shadow-sm rounded-lg border border-gray-100">
+    <x-panel-section title="Recent backups" description="Manual and scheduled records · {{ $backups->total() }} entries." class="space-y-0">
         <div class="flex items-center justify-between px-4 py-3 border-b border-gray-100">
             <div>
-                <h4 class="text-sm font-semibold text-gray-600 uppercase tracking-wide">Recent backups</h4>
-                <p class="text-xs text-gray-500">Manual and scheduled records · {{ $backups->total() }} entries</p>
+                <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Backups archive</p>
             </div>
             <span class="text-xs text-gray-400">Updated {{ $backups->first()?->created_at?->diffForHumans() ?? 'n/a' }}</span>
         </div>
@@ -110,5 +100,5 @@
         <div class="px-4 py-3 border-t border-gray-100">
             {{ $backups->links() }}
         </div>
-    </div>
+    </x-panel-section>
 </div>

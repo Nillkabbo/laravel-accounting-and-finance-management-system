@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             PermissionSeeder::class,
             ChartOfAccountSeeder::class,
-            LedgerSeeder::class,
+            // LedgerSeeder removed (merged into FinanceSeeder)
             FinanceSeeder::class,
             AuditSeeder::class,
             BackupSeeder::class,

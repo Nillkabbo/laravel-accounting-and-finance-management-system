@@ -1,51 +1,47 @@
 <div class="space-y-6">
-    <div class="bg-white shadow-sm rounded-lg border border-gray-100 p-4">
-        <div class="flex items-center justify-between">
-            <div>
-                <h3 class="text-lg font-semibold text-gray-900">General ledger activity</h3>
-                <p class="text-sm text-gray-500">Browse transaction-level ledger entries per account and date range.</p>
+    <x-panel-section title="General ledger activity" description="Browse transaction-level ledger entries per account and date range.">
+        <div class="space-y-3">
+            <div class="grid gap-3 grid-cols-1 sm:grid-cols-3 lg:grid-cols-6">
+                <label class="block">
+                    <span class="text-xs font-semibold text-gray-500">Account</span>
+                    <select wire:model="accountId" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                        <option value="">All accounts</option>
+                        @foreach($accounts as $account)
+                            <option value="{{ $account->id }}">{{ $account->code }} — {{ $account->name }}</option>
+                        @endforeach
+                    </select>
+                </label>
+                <label class="block">
+                    <span class="text-xs font-semibold text-gray-500">From</span>
+                    <input type="date" wire:model="from" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                </label>
+                <label class="block">
+                    <span class="text-xs font-semibold text-gray-500">To</span>
+                    <input type="date" wire:model="to" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                </label>
+                <label class="block">
+                    <span class="text-xs font-semibold text-gray-500">Search account</span>
+                    <input type="search" wire:model.debounce.400ms="search" placeholder="Name or code" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                </label>
+                <label class="block">
+                    <span class="text-xs font-semibold text-gray-500">Rows per page</span>
+                    <select wire:model="perPage" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                        <option value="12">12</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                    </select>
+                </label>
             </div>
+            @unless($ledgerExists)
+                <div class="text-sm text-yellow-700 bg-yellow-50 border border-yellow-200 rounded-md px-3 py-2">
+                    Ledger data isn't available yet. Run the migrations that create the `general_ledger` table.
+                </div>
+            @endunless
             <span class="text-xs text-gray-400">Livewire table</span>
         </div>
-        <div class="mt-4 grid gap-3 grid-cols-1 sm:grid-cols-3 lg:grid-cols-6">
-            <label class="block">
-                <span class="text-xs font-semibold text-gray-500">Account</span>
-                <select wire:model="accountId" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-                    <option value="">All accounts</option>
-                    @foreach($accounts as $account)
-                        <option value="{{ $account->id }}">{{ $account->code }} — {{ $account->name }}</option>
-                    @endforeach
-                </select>
-            </label>
-            <label class="block">
-                <span class="text-xs font-semibold text-gray-500">From</span>
-                <input type="date" wire:model="from" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-            </label>
-            <label class="block">
-                <span class="text-xs font-semibold text-gray-500">To</span>
-                <input type="date" wire:model="to" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-            </label>
-            <label class="block">
-                <span class="text-xs font-semibold text-gray-500">Search account</span>
-                <input type="search" wire:model.debounce.400ms="search" placeholder="Name or code" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-            </label>
-            <label class="block">
-                <span class="text-xs font-semibold text-gray-500">Rows per page</span>
-                <select wire:model="perPage" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-                    <option value="12">12</option>
-                    <option value="25">25</option>
-                    <option value="50">50</option>
-                </select>
-            </label>
-        </div>
-        @unless($ledgerExists)
-            <div class="mt-3 text-sm text-yellow-700 bg-yellow-50 border border-yellow-200 rounded-md px-3 py-2">
-                Ledger data isn't available yet. Run the migrations that create the `general_ledger` table.
-            </div>
-        @endunless
-    </div>
+    </x-panel-section>
 
-    <div class="bg-white shadow-sm rounded-lg border border-gray-100">
+    <x-panel-section title="Ledger entries" description="Filtered entries with balances and references." class="space-y-0">
         <div class="overflow-x-auto">
             <table class="min-w-full text-sm">
                 <thead class="bg-gray-50 text-xs uppercase text-gray-500">
@@ -95,5 +91,5 @@
         <div class="px-4 py-3 border-t border-gray-100">
             {{ $entries->links() }}
         </div>
-    </div>
+    </x-panel-section>
 </div>

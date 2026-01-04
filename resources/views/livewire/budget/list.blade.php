@@ -1,77 +1,84 @@
 <div class="space-y-6">
-    <div class="bg-white shadow-sm rounded-lg border border-gray-100 p-4">
-        <div class="flex items-center justify-between">
-            <div>
-                <h3 class="text-lg font-semibold text-gray-900">Budgets</h3>
-                <p class="text-sm text-gray-500">Filter by department, period, and status to spot overspending.</p>
+    <!-- Filters Card -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/60 p-6">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-lg font-bold text-slate-800 tracking-tight">Budgets Overview</h2>
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-slate-500">{{ $budgets->total() }} budgets found</span>
+                <div class="px-3 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-100 uppercase tracking-wider">
+                    Planning
+                </div>
             </div>
         </div>
-        <div class="mt-4 grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            <label class="block">
-                <span class="text-xs font-semibold text-gray-500">Search</span>
-                <input type="search" wire:model.debounce.400ms="search" placeholder="Budget name or code" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+
+        <div class="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+            <label class="block group">
+                <span class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wider group-hover:text-indigo-600 transition-colors">Search</span>
+                <input type="search" wire:model.debounce.400ms="search" placeholder="Budget name or code..." 
+                       class="block w-full rounded-xl border-slate-200 bg-slate-50/50 text-slate-700 focus:border-indigo-500 focus:ring-indigo-500 focus:bg-white transition-all duration-200 sm:text-sm">
             </label>
-            <label class="block">
-                <span class="text-xs font-semibold text-gray-500">Department</span>
-                <select wire:model="departmentId" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-                    <option value="">All</option>
+            
+            <label class="block group">
+                <span class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wider group-hover:text-indigo-600 transition-colors">Department</span>
+                <select wire:model="departmentId" 
+                        class="block w-full rounded-xl border-slate-200 bg-slate-50/50 text-slate-700 focus:border-indigo-500 focus:ring-indigo-500 focus:bg-white transition-all duration-200 sm:text-sm">
+                    <option value="">All Departments</option>
                     @foreach($departments as $department)
                         <option value="{{ $department->id }}">{{ $department->name }}</option>
                     @endforeach
                 </select>
             </label>
-            <label class="block">
-                <span class="text-xs font-semibold text-gray-500">Month</span>
-                <input type="number" min="1" max="12" wire:model="periodMonth" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-            </label>
-            <label class="block">
-                <span class="text-xs font-semibold text-gray-500">Year</span>
-                <input type="number" min="2000" max="2100" wire:model="periodYear" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-            </label>
-            <label class="block">
-                <span class="text-xs font-semibold text-gray-500">Status</span>
-                <select wire:model="status" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-                    <option value="">Any</option>
+
+            <div class="grid grid-cols-2 gap-2">
+                <label class="block group">
+                    <span class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wider group-hover:text-indigo-600 transition-colors">Month</span>
+                    <input type="number" min="1" max="12" wire:model="periodMonth" placeholder="M"
+                           class="block w-full rounded-xl border-slate-200 bg-slate-50/50 text-slate-700 focus:border-indigo-500 focus:ring-indigo-500 focus:bg-white transition-all duration-200 sm:text-sm">
+                </label>
+                <label class="block group">
+                    <span class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wider group-hover:text-indigo-600 transition-colors">Year</span>
+                    <input type="number" min="2000" max="2100" wire:model="periodYear" placeholder="YYYY"
+                           class="block w-full rounded-xl border-slate-200 bg-slate-50/50 text-slate-700 focus:border-indigo-500 focus:ring-indigo-500 focus:bg-white transition-all duration-200 sm:text-sm">
+                </label>
+            </div>
+
+            <label class="block group">
+                <span class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wider group-hover:text-indigo-600 transition-colors">Status</span>
+                <select wire:model="status" 
+                        class="block w-full rounded-xl border-slate-200 bg-slate-50/50 text-slate-700 focus:border-indigo-500 focus:ring-indigo-500 focus:bg-white transition-all duration-200 sm:text-sm">
+                    <option value="">All Statuses</option>
                     <option value="planned">Planned</option>
                     <option value="approved">Approved</option>
                     <option value="locked">Locked</option>
-                </select>
-            </label>
-            <label class="block">
-                <span class="text-xs font-semibold text-gray-500">Results per page</span>
-                <select wire:model="perPage" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-                    <option value="5">5</option>
-                    <option value="10">10</option>
-                    <option value="25">25</option>
                 </select>
             </label>
         </div>
     </div>
 
     <div class="grid gap-6 lg:grid-cols-3">
-        <div class="lg:col-span-2 space-y-4">
-            <div class="bg-white shadow-sm rounded-lg border border-gray-100">
-                <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200">
+        <!-- Main Content -->
+        <div class="lg:col-span-2 space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/60 overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/30">
                     <div>
-                        <h4 class="text-sm font-semibold text-gray-600 uppercase tracking-wide">Open budgets</h4>
-                        <p class="text-xs text-gray-500">{{ $budgets->total() }} budgets</p>
+                        <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Open Budgets</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Comparison of allocated vs actual spending</p>
                     </div>
-                    <div class="text-xs text-gray-500">Showing {{ $budgets->count() }} of {{ $budgets->total() }}</div>
                 </div>
+                
                 <div class="overflow-x-auto">
-                    <table class="min-w-full text-sm">
-                        <thead class="bg-gray-50 text-xs uppercase text-gray-500">
+                    <table class="min-w-full divide-y divide-slate-100">
+                        <thead class="bg-slate-50/80">
                             <tr>
-                                <th class="px-4 py-3 text-left">Budget</th>
-                                <th class="px-4 py-3 text-left">Period</th>
-                                <th class="px-4 py-3 text-left">Department</th>
-                                <th class="px-4 py-3 text-left">Status</th>
-                                <th class="px-4 py-3 text-right">Budgeted</th>
-                                <th class="px-4 py-3 text-right">Actual</th>
-                                <th class="px-4 py-3 text-right">Variance</th>
+                                <th class="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Budget</th>
+                                <th class="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Period</th>
+                                <th class="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
+                                <th class="px-4 py-3 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">Budgeted</th>
+                                <th class="px-4 py-3 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">Actual</th>
+                                <th class="px-4 py-3 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">Variance</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody class="bg-white divide-y divide-slate-50">
                             @forelse($budgets as $budget)
                                 @php
                                     $comparison = $comparisons[$budget->id] ?? null;
@@ -79,95 +86,135 @@
                                     $variance = $summary['variance'] ?? 0;
                                     $items = $comparison['items'] ?? [];
                                 @endphp
-                                <tr class="border-b border-gray-100">
+                                <tr class="hover:bg-slate-50/80 transition-colors group">
                                     <td class="px-4 py-3">
-                                        <p class="font-semibold text-gray-900">{{ $budget->name }}</p>
-                                        <p class="text-xs text-gray-500">{{ $budget->notes ?? 'No description' }}</p>
+                                        <p class="font-semibold text-sm text-slate-800 group-hover:text-indigo-600 transition-colors">{{ $budget->name }}</p>
+                                        <p class="text-xs text-slate-400 truncate max-w-[150px]">{{ $budget->department->name ?? 'General' }}</p>
                                     </td>
-                                    <td class="px-4 py-3">
+                                    <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-500 font-medium">
                                         {{ $budget->period_month ? str_pad($budget->period_month, 2, '0', STR_PAD_LEFT) : '--' }}/{{ $budget->period_year ?? '--' }}
                                     </td>
-                                    <td class="px-4 py-3">
-                                        {{ $budget->department->name ?? 'General' }}
-                                    </td>
-                                    <td class="px-4 py-3">
-                                        <span class="inline-flex items-center px-2 py-1 text-xs font-semibold rounded-full {{ $budget->status === 'approved' ? 'bg-green-50 text-green-600' : ($budget->status === 'planned' ? 'bg-blue-50 text-blue-600' : 'bg-gray-50 text-gray-600') }}">
+                                    <td class="px-4 py-3 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium {{ $budget->status === 'approved' ? 'bg-emerald-50 text-emerald-700 border border-emerald-100' : ($budget->status === 'planned' ? 'bg-amber-50 text-amber-700 border border-amber-100' : 'bg-slate-100 text-slate-600 border border-slate-200') }}">
                                             {{ ucfirst($budget->status) }}
                                         </span>
                                     </td>
-                                    <td class="px-4 py-3 text-right font-semibold text-gray-900">
+                                    <td class="px-4 py-3 text-right text-sm font-semibold text-slate-700">
                                         ${{ number_format($summary['total_budgeted'] ?? $budget->total_amount ?? 0, 2) }}
                                     </td>
-                                    <td class="px-4 py-3 text-right text-gray-600">
+                                    <td class="px-4 py-3 text-right text-sm text-slate-500">
                                         ${{ number_format($summary['total_actual'] ?? 0, 2) }}
                                     </td>
-                                    <td class="px-4 py-3 text-right font-semibold {{ $variance > 0 ? 'text-red-600' : 'text-emerald-600' }}">
+                                    <td class="px-4 py-3 text-right text-sm font-bold {{ $variance > 0 ? 'text-rose-500' : 'text-emerald-500' }}">
                                         ${{ number_format((float) $variance, 2) }}
                                     </td>
                                 </tr>
-                                <tr>
-                                    <td colspan="7" class="px-4 py-3 bg-gray-50">
-                                        <div class="grid gap-2 sm:grid-cols-2">
+                                <!-- Nested Items Detail -->
+                                <tr class="bg-slate-50/30">
+                                    <td colspan="6" class="px-4 py-2 border-b border-slate-100">
+                                        <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                                             @forelse($items as $item)
-                                                <div class="rounded-lg border border-gray-200 p-2 text-xs">
-                                                    <p class="font-semibold text-gray-800">{{ $item['chart_of_account']['name'] ?? 'Account' }}</p>
-                                                    <p class="text-gray-500">Allocated: ${{ number_format($item['allocated_amount'] ?? 0, 2) }}</p>
-                                                    <p class="text-gray-500">Actual: ${{ number_format($item['actual_amount'] ?? 0, 2) }}</p>
-                                                    <p class="{{ ($item['variance'] ?? 0) > 0 ? 'text-red-600' : 'text-emerald-600' }}">
-                                                        Variance: ${{ number_format($item['variance'] ?? 0, 2) }}
-                                                    </p>
+                                                <div class="rounded-xl border border-slate-200 bg-white p-2.5 shadow-sm hover:shadow-md transition-shadow">
+                                                    <div class="flex justify-between items-start mb-1">
+                                                        <p class="font-semibold text-xs text-slate-700 truncate" title="{{ $item['chart_of_account']['name'] ?? 'Account' }}">
+                                                            {{ $item['chart_of_account']['name'] ?? 'Account' }}
+                                                        </p>
+                                                        <span class="text-[10px] font-bold {{ ($item['variance'] ?? 0) > 0 ? 'text-rose-500' : 'text-emerald-500' }}">
+                                                            {{ ($item['variance'] ?? 0) > 0 ? '+' : '' }}{{ number_format($item['variance'] ?? 0, 0) }}
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex justify-between text-[10px] text-slate-400">
+                                                        <span>Alloc: ${{ number_format($item['allocated_amount'] ?? 0, 0) }}</span>
+                                                        <span>Act: ${{ number_format($item['actual_amount'] ?? 0, 0) }}</span>
+                                                    </div>
+                                                    <!-- Mini Progress Bar -->
+                                                    @php
+                                                        $alloc = $item['allocated_amount'] ?? 1;
+                                                        $actual = $item['actual_amount'] ?? 0;
+                                                        $percent = $alloc > 0 ? min(($actual / $alloc) * 100, 100) : 0;
+                                                        $color = $percent > 100 ? 'bg-rose-500' : ($percent > 80 ? 'bg-amber-400' : 'bg-emerald-400');
+                                                    @endphp
+                                                    <div class="w-full bg-slate-100 rounded-full h-1 mt-1.5 overflow-hidden">
+                                                        <div class="{{ $color }} h-1 rounded-full" style="width: {{ $percent }}%"></div>
+                                                    </div>
                                                 </div>
                                             @empty
-                                                <p class="text-xs text-gray-400">Items not recorded yet.</p>
+                                                <div class="col-span-full text-center py-2 text-xs text-slate-400 italic">No line items recorded.</div>
                                             @endforelse
                                         </div>
                                     </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="7" class="px-4 py-6 text-center text-gray-500">
-                                        No budgets matching the filters.
+                                    <td colspan="6" class="px-4 py-8 text-center text-slate-500">
+                                        <div class="flex flex-col items-center">
+                                            <svg class="w-10 h-10 text-slate-300 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                                            <span class="font-medium">No budgets found</span>
+                                            <span class="text-xs">Adjust filters to see results.</span>
+                                        </div>
                                     </td>
                                 </tr>
                             @endforelse
                         </tbody>
                     </table>
                 </div>
-                <div class="px-4 py-3 border-t border-gray-100">
+                <div class="px-6 py-4 border-t border-slate-100 bg-slate-50/50">
                     {{ $budgets->links() }}
                 </div>
             </div>
         </div>
-        <div class="space-y-4">
-            <div class="bg-white shadow-sm rounded-lg border border-gray-100 p-4">
-                <h4 class="text-sm font-semibold text-gray-600 uppercase tracking-wide">Alerts board</h4>
-                <p class="text-xs text-gray-500 mt-1">Recent overspending alerts generated by the comparison service.</p>
-                <div class="mt-3 space-y-3 text-sm text-gray-700">
+
+        <!-- Right Sidebar (Alerts) -->
+        <div class="space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/60 overflow-hidden">
+                <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-white">
+                    <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                        <svg class="h-4 w-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                        Alerts Board
+                    </h3>
+                    <span class="text-[10px] bg-rose-50 text-rose-600 px-2 py-0.5 rounded-full border border-rose-100 font-bold">{{ $alerts->count() }}</span>
+                </div>
+                <div class="p-4 space-y-3 max-h-[500px] overflow-y-auto custom-scrollbar">
                     @forelse($alerts as $alert)
-                        <div class="rounded-lg border border-gray-200 p-3">
-                            <div class="flex items-center justify-between">
-                                <p class="font-semibold text-gray-900">{{ $alert->budget->name ?? 'Budget' }}</p>
-                                <span class="text-xs font-semibold {{ $alert->status === 'open' ? 'text-red-600' : 'text-emerald-600' }}">
-                                    {{ ucfirst($alert->status) }}
+                        <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-3 hover:bg-white hover:border-indigo-200 hover:shadow-sm transition-all duration-200 group">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-bold text-slate-700 truncate max-w-[120px]" title="{{ $alert->budget->name }}">{{ $alert->budget->name }}</span>
+                                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded {{ $alert->status === 'open' ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700' }}">
+                                    {{ strtoupper($alert->status ?? 'ALERT') }}
                                 </span>
                             </div>
-                            <p class="text-xs text-gray-500">
-                                {{ $alert->budgetItem->chartOfAccount->name ?? 'Account' }}
+                            <p class="text-xs text-slate-500 mb-2 truncate" title="{{ $alert->budgetItem->chartOfAccount->name }}">
+                                {{ $alert->budgetItem->chartOfAccount->name ?? 'Unknown Account' }}
                             </p>
-                            <p class="text-sm font-semibold text-gray-900">
-                                Variance: ${{ number_format($alert->variance, 2) }}
-                            </p>
-                            <p class="text-xs text-gray-500">Actual: ${{ number_format($alert->actual_amount, 2) }} · Budgeted: ${{ number_format($alert->budgeted_amount, 2) }}</p>
+                            <div class="flex items-end justify-between">
+                                <div>
+                                    <p class="text-[10px] text-slate-400 uppercase tracking-wide">Variance</p>
+                                    <p class="text-sm font-bold text-rose-600">${{ number_format($alert->variance, 0) }}</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-[10px] text-slate-400 flex items-center gap-1 group-hover:text-indigo-500 transition-colors cursor-pointer">
+                                        Review <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                                    </p>
+                                </div>
+                            </div>
                         </div>
                     @empty
-                        <p class="text-sm text-gray-400">No recent alerts.</p>
+                        <div class="text-center py-6">
+                            <svg class="w-8 h-8 text-slate-200 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <p class="text-xs text-slate-400">All clear! No active alerts.</p>
+                        </div>
                     @endforelse
                 </div>
             </div>
-            <div class="bg-white shadow-sm rounded-lg border border-gray-100 p-4">
-                <h4 class="text-sm font-semibold text-gray-600 uppercase tracking-wide">Guidance</h4>
-                <p class="text-xs text-gray-500">Use the budget comparison data to adjust allocations and resolve `open` alerts.</p>
-                <p class="text-xs text-gray-500">Change the filters to focus on specific periods or departments.</p>
+
+            <div class="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-2xl shadow-lg p-5 text-white">
+                <h4 class="font-bold text-sm mb-2 opacity-90">Budgeting Tips</h4>
+                <p class="text-xs text-indigo-100 leading-relaxed mb-3">
+                    Use the comparison view to spot variances early. Adjust allocations before locking the budget to prevent overspending alerts.
+                </p>
+                <button class="w-full py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg text-xs font-semibold transition-colors">
+                    View Guidelines
+                </button>
             </div>
         </div>
     </div>
