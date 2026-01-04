@@ -23,6 +23,24 @@
     <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         @php
             $sections = [
+                'departments' => [
+                    'title' => 'Departments', 
+                    'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>',
+                    'color' => 'bg-indigo-50 text-indigo-600',
+                    'route' => 'settings.departments'
+                ],
+                'employees' => [
+                    'title' => 'Employees', 
+                    'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>',
+                    'color' => 'bg-blue-50 text-blue-600',
+                    'route' => 'settings.employees'
+                ],
+                'categories' => [
+                    'title' => 'Categories & Sources', 
+                    'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>',
+                    'color' => 'bg-pink-50 text-pink-600',
+                    'route' => 'settings.categories'
+                ],
                 'companyProfiles' => [
                     'title' => 'Companies', 
                     'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>',
@@ -58,7 +76,11 @@
                         <div class="p-2 rounded-lg {{ $meta['color'] }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">{!! $meta['icon'] !!}</svg>
                         </div>
-                        <h3 class="font-bold text-slate-800">{{ $meta['title'] }}</h3>
+                        @if(isset($meta['route']))
+                            <a href="{{ route($meta['route']) }}" class="font-bold text-slate-800 hover:text-indigo-600 hover:underline">{{ $meta['title'] }}</a>
+                        @else
+                            <h3 class="font-bold text-slate-800">{{ $meta['title'] }}</h3>
+                        @endif
                     </div>
                     <span class="text-xs font-semibold text-slate-400 bg-white px-2 py-1 rounded border border-slate-200">{{ ${$key}->count() }}</span>
                 </div>
@@ -79,6 +101,7 @@
                                             @case('taxConfigs') {{ $record->name }} @break
                                             @case('financialYears') {{ $record->start_date }} → {{ $record->end_date }} @break
                                             @case('systemSettings') {{ $record->key }} @break
+                                            @case('categories') {{ $record->name }} @break
                                         @endswitch
                                     </p>
                                     <p class="text-xs text-slate-500 mt-0.5 truncate">
@@ -88,6 +111,7 @@
                                             @case('taxConfigs') Rate {{ $record->rate }}% ({{ $record->type }}) @break
                                             @case('financialYears') <span class="{{ $record->is_active ? 'text-emerald-600 font-bold' : '' }}">Status: {{ $record->is_active ? 'Active' : 'Inactive' }}</span> @break
                                             @case('systemSettings') {{ $record->value }} @break
+                                            @case('categories') {{ $record->contact_info ?? ($record->description ?? 'Category') }} @break
                                         @endswitch
                                     </p>
                                 </div>

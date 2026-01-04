@@ -24,5 +24,8 @@ Route::get('/', function () {
         Route::get('/settings', \App\Http\Livewire\Settings\SettingsHub::class)->name('settings.hub');
         Route::get('/settings/audit-logs', \App\Http\Livewire\Settings\AuditLogList::class)->name('settings.audit.logs');
         Route::get('/settings/backups', \App\Http\Livewire\Settings\BackupHub::class)->name('settings.backups');
+        Route::get('/settings/departments', \App\Http\Livewire\Settings\DepartmentManager::class)->name('settings.departments');
+        Route::get('/settings/employees', \App\Http\Livewire\Settings\EmployeeManager::class)->name('settings.employees');
+    Route::get('/settings/categories', App\Http\Livewire\Settings\CategoryManager::class)->name('settings.categories');
         Route::get('/ledger-activity', \App\Http\Livewire\Accounting\LedgerActivity::class)->name('ledger.activity');
     });
