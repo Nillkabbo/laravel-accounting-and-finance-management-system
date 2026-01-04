@@ -71,3 +71,4 @@ A robust, modular, and double-entry accounting system built with Laravel 12, Jet
 
 ## 📝 License
 This software is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# laravel-accounting-and-finance-management-system
